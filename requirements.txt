@@ -1,0 +1,9 @@
+flask
+azure-search-documents==11.6.0b12
+openai==1.93.0
+azure-core
+azure-identity==1.23.0
+python-dotenv==1.1.1
+azure-ai-agents
+gunicorn==22.0.0
+azure-cosmos==4.9.0

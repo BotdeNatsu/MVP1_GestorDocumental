@@ -1,0 +1,642 @@
+/* =========================
+   THEME & FDN BRAND TOKENS
+   ========================= */
+
+/* ===== FDN (por defecto, dark-base con toggle) ===== */
+:root{
+  /* Brand vinotinto */
+  --brand-900: #4b0c16;
+  --brand-800: #5e0f1c;
+  --brand-700: #7b1826; /* principal */
+  --brand-600: #90172b;
+  --brand-500: #a31a31; /* acento medio */
+  --brand-300: #c31f3a; /* acento claro */
+
+  /* Neutrales útiles */
+  --neutral-900: #090a0a;
+  --neutral-700: #3c3532;
+  --neutral-500: #6c6f79;
+  --neutral-300: #bbb9bc;
+  --neutral-100: #e1e0e0;
+
+  /* UI base (oscuro) */
+  --bg: #121212;
+  --card: #212221;
+  --text: #e8e8e8;
+  --muted: #c7c8ca;
+  --accent: var(--brand-700);
+  --accent-2: var(--brand-300);
+  --bubble: #181a1b;
+  --you: #271417;                 /* burbuja usuario */
+  --you-avatar: #f0c6cd;          /* avatar usuario */
+  --border: #2a2b2a;
+  --shadow: 0 6px 24px rgba(0,0,0,.35);
+
+  /* Pills / tags (oscuro) */
+  --pill-text: #e5bfc6;
+  --pill-border: #4a2630;
+  --pill-red-text: #f0b6bd;
+  --pill-red-border: #4a2630;
+
+  /* Límites y layout */
+  --page-max: 2000px;
+  --page-pad: clamp(12px, 2vw, 28px);
+  --drawer-w: 380px;
+  --shadow-d: 0 6px 24px rgba(0,0,0,.35);
+  --shadow-l: 0 4px 24px rgba(0,0,0,.06);
+}
+
+/* ===== Modo claro ===== */
+html[data-theme="light"]{
+  --bg: #ffffff;
+  --card:#ffffff;
+  --text:#111317;
+  --muted:#5b667a;
+
+  --accent: var(--brand-700);
+  --accent-2: var(--brand-500);
+
+  --bubble:#f6f8fc;
+  --you:#fdecef;                  /* rosado muy claro */
+  --you-avatar:#f3ccd2;
+  --border:#e3e6ee;
+  --shadow: 0 4px 24px rgba(0,0,0,.06);
+
+  --pill-text: #7b4250;
+  --pill-border: #efd6db;
+  --pill-red-text: #7b1f2e;
+  --pill-red-border: #f1d7dc;
+}
+
+/* DARK */
+html[data-theme="dark"], html[data-theme="auto"] {
+  --bg:#121212; --card:#212221; --text:#e8e8e8; --muted:#c7c8ca;
+  --accent:var(--brand-700); --accent-2:var(--brand-300);
+  --bubble:#181a1b; --you:#271417; --you-avatar:#f0c6cd;
+  --border:#2a2b2a; --shadow:var(--shadow-d);
+
+  --pill-text:#e5bfc6; --pill-border:#4a2630;
+  --pill-red-text:#f0b6bd; --pill-red-border:#4a2630;
+
+  --topbar-bg: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+  --topbar-fg: #fff;
+  --topbar-btn-bg: #ffffff22; --topbar-btn-bd:#ffffff33; --topbar-btn-fg:#fff;
+}
+
+/* Topbar vinotinto en modo claro */
+html[data-theme="light"] .topbar{
+  background: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+  color:#fff;
+}
+
+/* Asegura contraste de textos y botones en el topbar (modo claro) */
+html[data-theme="light"] .titles h1,
+html[data-theme="light"] .titles p{ color:#fff; }
+
+html[data-theme="light"] .actions button{
+  background:#ffffff22;
+  border:1px solid #ffffff33;
+  color:#fff;
+}
+
+/* LIGHT */
+@media (prefers-color-scheme: light) {
+  html[data-theme="auto"] {
+    --bg:#ffffff; --card:#ffffff; --text:#111317; --muted:#5b667a;
+    --accent:var(--brand-700); --accent-2:var(--brand-500);
+    --bubble:#f6f8fc; --you:#fdecef; --you-avatar:#f3ccd2;
+    --border:#e3e6ee; --shadow:var(--shadow-l);
+
+    --pill-text:#7b4250; --pill-border:#efd6db;
+    --pill-red-text:#7b1f2e; --pill-red-border:#f1d7dc;
+
+    --topbar-bg: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+    --topbar-fg:#fff;
+    --topbar-btn-bg:#ffffff22; --topbar-btn-bd:#ffffff33; --topbar-btn-fg:#fff;
+  }
+}
+html[data-theme="light"] {
+  --bg:#ffffff; --card:#ffffff; --text:#111317; --muted:#5b667a;
+  --accent:var(--brand-700); --accent-2:var(--brand-500);
+  --bubble:#f6f8fc; --you:#fdecef; --you-avatar:#f3ccd2;
+  --border:#e3e6ee; --shadow:var(--shadow-l);
+
+  --pill-text:#7b4250; --pill-border:#efd6db;
+  --pill-red-text:#7b1f2e; --pill-red-border:#f1d7dc;
+
+  --topbar-bg: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+  --topbar-fg:#fff;
+  --topbar-btn-bg:#ffffff22; --topbar-btn-bd:#ffffff33; --topbar-btn-fg:#fff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== Layout principal: casi todo el ancho + toda la altura ===== */
+.wrap{
+  width: min(var(--page-max), calc(100vw - var(--page-pad)*2));
+  margin-inline: auto;
+  padding: var(--page-pad);
+  height: 100dvh;                 /* ocupa la altura completa del viewport */
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vh, 16px);
+}
+
+.topbar{
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(90deg, var(--fdn-blue-900) 0%, var(--fdn-blue-700) 100%);
+  color:#fff; border-radius:16px; padding:12px 16px; position:sticky; top:8px; z-index:3; box-shadow: var(--shadow);
+}
+.brand{display:flex; gap:12px; align-items:center}
+.logo{width:160px;border-radius:0px;background:#ffffff22;display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%; height:100%; object-fit:contain}
+.titles h1{margin:0;font-size:22px;color:#fff}
+.titles p{margin:0;color:#e9ecff; font-size:12px}
+
+/*height:44px*/
+
+.actions{display:flex; gap:8px}
+.actions button{
+  background:#ffffff22; color:#fff; border:1px solid #ffffff33; padding:8px 12px; border-radius:10px; cursor:pointer; backdrop-filter: blur(4px);
+}
+.actions button:hover{ background:#ffffff33; }
+
+/* ===== Área de mensajes: que llene todo el espacio disponible ===== */
+.messages{
+  flex: 1 1 auto;              /* crece para ocupar el espacio entre header y composer */
+  min-height: 0;               /* clave para que funcione bien en contenedor flex */
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  overflow:auto;               /* scroll interno si hace falta */
+  box-shadow: var(--shadow);
+}
+.msg{display:flex; gap:12px; margin:12px 0;
+margin-inline: clamp(16px, 15vw, 250px); /* min 16px, ideal 8vw, máx 250px */}
+.msg .avatar{width:36px;height:36px;border-radius:10px;background:var(--accent);flex:none; display:grid; place-items:center; color:#fff; font-size:18px}
+.msg.you .avatar{background:#c9d6f3; color:#1f2430}
+.msg .bubble{background:var(--bubble); border:1px solid var(--border); padding:12px 14px; border-radius:12px; width:100%}
+.msg.you .bubble{background:var(--you)}
+.msg .sources{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px}
+.pill{font-size:12px; border:1px solid var(--pill-border); background:transparent; color:var(--pill-text); padding:4px 8px; border-radius:999px}
+.pill.-red{ color: var(--pill-red-text); border-color: var(--pill-red-border); }
+
+
+/* ===== Templates iniciales (overlay centrado) ===== */
+.messages{ position: relative; }               /* importante para el overlay */
+.starter{
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  padding: clamp(16px, 3vw, 32px);
+  z-index: 1;                                  /* por encima del fondo del chat */
+}
+.starter.hidden{ display: none; }
+
+.starter-grid{
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(12px, 2vw, 18px);
+}
+
+.tcard{
+  appearance: none; border: 1px solid var(--border); background: var(--bubble);
+  color: var(--text); border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .08s ease, box-shadow .2s, border-color .2s;
+  text-align: left; width: 100%;
+}
+.tcard:hover{ transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.28); border-color: var(--accent); }
+
+.tcard h3{ margin: 0 0 6px 0; font-size: 16px; }
+.tcard p{ margin: 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.tcard .tag{ display:inline-block; margin-top:8px; font-size:14px;
+  border:1px solid var(--pill-border); color:var(--pill-text);
+  padding: 2px 8px; border-radius:999px;
+}
+
+
+/* ===== Composer pegado abajo con margen seguro ===== */
+.composer{
+  display:flex; gap:10px; background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:10px; position:sticky; bottom:8px; box-shadow: var(--shadow);
+  padding-bottom: calc(10px + env(safe-area-inset-bottom)); /* iOS notches */
+}
+textarea{flex:1; resize:none; border:0; background:transparent; color:var(--text); padding:8px 10px; outline:none; max-height:200px}
+button#send{
+  background: var(--accent); color:#fff; border:0; border-radius:12px; padding:10px 16px; cursor:pointer;
+  box-shadow: 0 6px 14px rgba(123,24,38,.35);
+}
+button#send:hover{ filter: brightness(1.03); }
+button#send:disabled{opacity:.6; cursor:not-allowed}
+
+.typing{opacity:.75; font-style:italic}
+pre, code{white-space:pre-wrap; word-break:break-word}
+
+/* ===== Drawer (Historial) ===== */
+.drawer{
+  position: fixed; top: 0; right: 0; height: 100dvh; width: var(--drawer-w); max-width: 92vw;
+  background: var(--card); border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(0,0,0,.25); transform: translateX(100%); transition: transform .25s ease;
+  display: flex; flex-direction: column; z-index: 5;
+}
+.drawer.open{ transform: translateX(0); }
+.drawer-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 14px; border-bottom:1px solid var(--border); background: var(--fdn-blue-900); color:#fff;
+}
+.drawer-header{
+  background: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+  color:#fff;
+  border-bottom: none;
+}
+.drawer-header h2{ margin:0; font-size:16px; }
+#drawer-close{ background:#ffffff22; border:1px solid #ffffff33; color:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; }
+#drawer-close{
+  background:#ffffff22;
+  border:1px solid #ffffff33;
+  color:#fff;
+}
+
+/* Modo claro explícito (por si algún estilo anterior pisa) */
+html[data-theme="light"] .drawer-header{
+  background: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+  color:#fff;
+}
+html[data-theme="light"] #drawer-close{
+  background:#ffffff22; border:1px solid #ffffff33; color:#fff;
+}
+
+.drawer-body{ padding:12px; display:flex; flex-direction:column; gap:10px; overflow:auto; }
+.drawer-controls{ display:flex; gap:8px; }
+.drawer-controls input{ flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:transparent; color:var(--text); }
+.drawer-controls button{ border:1px solid var(--border); background:transparent; color:var(--text); padding:8px 10px; border-radius:8px; cursor:pointer; }
+.hist-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.hist-item{ border:1px solid var(--border); border-radius:10px; padding:10px; background: var(--bubble); cursor: pointer; }
+.hist-item:hover{ outline: 1px solid var(--accent); }
+.hist-item .q{ font-weight:600; margin:0 0 4px 0; }
+.hist-item .a{ margin:0; color:var(--muted); font-size:13px; max-height:4.2em; overflow:hidden; text-overflow:ellipsis; }
+.drawer-footer{ padding:8px 12px; border-top:1px solid var(--border); color:var(--muted); }
+
+/* Detalles de controles del Historial con acento vinotinto */
+.drawer-controls input{
+  border:1px solid var(--border);
+  background:transparent; color:var(--text);
+}
+.drawer-controls input:focus{
+  outline:none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in hsl, var(--accent) 25%, transparent);
+}
+.drawer-controls button{
+  border:1px solid var(--border);
+  background:transparent; color:var(--text);
+}
+.drawer-controls button:hover{
+  border-color: var(--accent);
+}
+
+/* Items del Historial */
+.hist-item{
+  background: var(--bubble);
+  border:1px solid var(--border);
+}
+.hist-item:hover{
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+}
+
+/* ===== OPCIONAL: cuando el drawer esté abierto, deja espacio a la derecha
+   Añade en JS: document.body.classList.add('drawer-open') al abrir,
+                document.body.classList.remove('drawer-open') al cerrar. */
+
+@media (min-width: 1050px) {
+  body.drawer-open .wrap{
+    padding-right: calc(var(--page-pad) + var(--drawer-w));
+  }
+}
+
+.topbar{
+  background: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+  color:#fff;
+}
+.titles h1, .titles p{ color:#fff; }
+.actions button{
+  background:#ffffff22; border:1px solid #ffffff33; color:#fff; backdrop-filter: blur(4px);
+}
+
+/* Fuerza explícita por modo (por si algún estilo previo pisa) */
+html[data-theme="dark"] .topbar{
+  background: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+}
+@media (prefers-color-scheme: light){
+  html[data-theme="auto"] .topbar{
+    background: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+  }
+}
+html[data-theme="light"] .topbar{
+  background: linear-gradient(90deg, var(--brand-900) 0%, var(--brand-700) 100%);
+}
+
+
+/* Botón de icono para el toggle de tema */
+.actions .icon-btn{
+  width: 36px; height: 36px; min-width: 36px; padding: 0;
+  display: grid; place-items: center;
+  border-radius: 10px; cursor: pointer; backdrop-filter: blur(4px);
+  background: #ffffff22; border: 1px solid #ffffff33; color: #fff; /* blanco sobre topbar vinotinto */
+}
+.actions .icon-btn:hover{ background:#ffffff33; }
+
+/* Dibuja el ícono con máscara (mejor que <img>, hereda el color) */
+.actions .icon-btn::before{
+  content:"";
+  width: 24px; height: 24px; display:block;
+  background: currentColor;
+  -webkit-mask: url("../images/theme-icon.svg") no-repeat center / contain;
+          mask: url("../images/theme-icon.svg") no-repeat center / contain;
+}
+
+/* En modo claro, el topbar también es vinotinto, mantenemos el icono blanco */
+html[data-theme="light"] .actions .icon-btn{ color:#fff; }
+/* Si algún día usas topbar claro, podrías oscurecer el icono así: color:#1f2430; */
+
+/* ===================================================================================================================================================================== */
+
+/* =========================
+   VARIANTE TOPBAR "GLASS"
+   ========================= */
+.topbar.glass{
+  background: color-mix(in srgb, #fff 80%, transparent);
+  backdrop-filter: blur(10px);
+  border: 0;/*1px solid var(--border);*/
+  color: var(--text);
+}
+html[data-theme="dark"] .topbar.glass{
+  background: color-mix(in srgb, #000 40%, transparent);
+}
+
+/* Botones de acción como icon-only (coherentes al mock) */
+.actions { gap: 10px; align-items:center; }
+.actions .icon-btn{
+  width: 40px; height: 40px; min-width: 40px; padding: 0;
+  display: grid; place-items: center;
+  border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid var(--border); color: var(--accent);
+  transition: transform .12s ease, background .2s ease, border-color .2s ease;
+}
+.actions .icon-btn:hover{ background: color-mix(in srgb, var(--accent) 8%, transparent); transform: scale(1.04); }
+.actions .icon-btn .material-symbols-outlined { font-size: 22px; line-height: 1; }
+
+/* Si prefieres Material Symbols para el theme, descomenta y mete los spans desde HTML*/
+.actions #theme::before{ content:none; }  /* desactiva el SVG enmascarado */
+.actions #clear::before{ content:none; }
+.actions #btn-history::before{ content:none; }
+.actions #send::before{ content:none; }
+
+/* Avatar mini (simulado) */
+.avatar-mini{
+  width: 45px; height: 45px; border-radius: 999px;
+  background: url('../images/avatar.png') center/cover no-repeat, var(--border);
+  border: 2px solid transparent;
+}
+.avatar-mini:hover{ border-color: var(--accent); }
+
+/* =========================
+   HERO (encabezado de bienvenida)
+   ========================= */
+.hero{
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, #fca5a5 20%, transparent));
+  border-radius: 18px;
+  padding: clamp(24px, 6vw, 56px) clamp(18px, 5vw, 48px);
+  text-align: center;
+  margin: 4px auto 18px;
+  color: var(--text);
+}
+.hero h2{
+  margin: 0 0 8px 0;
+  font-size: clamp(35px, 4vw, 55px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.hero h2 span{
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p{
+  margin: 0 auto;
+  max-width: 900px;
+  color: var(--muted);
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+/* =========================
+   TARJETAS con imagen (starter)
+   ========================= */
+.tcard.-with-img{ padding: 0; overflow: hidden; border-radius: 14px; }
+.tcard.-with-img .tcard-img{
+  height: 130px; width: 100%;
+  background: var(--bubble) center/cover no-repeat;
+  transition: transform .25s ease;
+}
+.tcard.-with-img:hover .tcard-img{ transform: scale(1.04); }
+.tcard.-with-img .tcard-body{ padding: 14px 14px 16px; }
+.tcard.-with-img h3{ font-size: 18px; margin: 0 0 6px 0; }
+.tcard.-with-img p{ font-size: 18px; color: var(--muted); margin: 0; }
+.tcard.-with-img .tag{
+  margin-top: 10px; display:inline-block;
+}
+
+/* =========================
+   COMPOSER tipo "search bar"
+   ========================= */
+.composer{
+  position: sticky; bottom: 8px;
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+}
+.composer textarea{
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 14px 56px 14px 18px;   /* espacio para el botón a la derecha */
+  line-height: 1.25;
+  max-height: 220px;
+  box-shadow: var(--shadow);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  font-size: 18px;
+}
+.composer button#send{
+  position:absolute; right: 4px; bottom: 4px;
+  width: 40px; height: 40px; border-radius: 999px;
+  display: grid; place-items: center;
+  padding: 0; box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* =========================
+   AJUSTES FINOS
+   ========================= */
+/* Títulos más robustos en topbar */
+.titles h1{ font-weight: 700; font-size: 22px; color: var(--text); }
+.titles p{ color: var(--muted); }
+
+/* Mensajes: mantén contraste y suaviza sombras */
+.messages{ box-shadow: var(--shadow); }
+
+/* Drawer: consistente con topbar glass */
+.drawer{ box-shadow: -8px 0 28px rgba(0,0,0,.22); }
+
+/* ===== Full-bleed (sin límites/panel) ===== */
+
+/* La página ya no se “encapsula” en una tarjeta; usa todo el ancho con padding lateral */
+/* ===== Full-bleed: ocupa todo el viewport, sin márgenes ni padding ===== */
+.wrap{
+  width: 100%;          /* o 100vw si quieres incluir scrollbars */
+  max-width: none;
+  margin: 0;            /* ← quita el margin-inline:auto */
+  padding: 0;           /* ← quita el padding de var(--page-pad) */
+  min-height: 100dvh;   /* altura total del viewport (mejor que 100vh en móviles) */
+  display: flex;
+  flex-direction: column;
+  gap: 0;               /* sin separación vertical extra */
+}
+
+/* Quita fondo, borde y sombra del contenedor central */
+.messages{
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;                 /* sin padding interno; lo manejan hero/grid */
+}
+
+/* El starter (hero + cards) pasa a flujo normal (no overlay centrado) */
+.starter{
+  position: absolute;           /* antes era absolute */
+  display: block;             /* deja de usar place-items del grid */
+  padding: 0;
+}
+
+/* Limita ancho legible como en el mock, centrado */
+.starter-intro,
+.starter-grid{
+  max-width: 1100px;          /* ajústalo si quieres más/menos ancho */
+  margin-inline: auto;
+}
+
+
+
+
+/* Hero “pill” centrado, sin encajonarlo en un panel */
+.hero{
+  margin: clamp(18px, 4vh, 28px) auto 8px;
+}
+
+/* Separación de las tarjetas respecto al hero */
+.starter-grid{
+  margin-top: 18px;
+}
+
+/* Composer tipo “barra de búsqueda” centrado y suelto */
+.composer{
+  max-width: 900px;           /* como en la maqueta */
+  margin: 20px auto;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* (Opcional) que el topbar no parezca “cápsula” */
+/* Header a sangre */
+.topbar{ border-radius: 0; top: 0; }
+
+/* Área central sin panel */
+.messages{
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+.starter-intro, .starter-grid{ max-width: none; margin: 0; }
+
+.starter-intro{
+  border-radius: 0;
+}
+
+.starter-grid{
+  max-width: 1100px;          /* ajústalo si quieres más/menos ancho */
+  margin-inline: auto;
+}
+
+/* Composer de lado a lado */
+.composer{ max-width: none; margin-block: 10px 50px;
+  margin-inline: clamp(16px, 15vw, 250px); /* min 16px, ideal 8vw, máx 250px */
+}
+
+
+/* Quitar cualquier espacio entre topbar y starter */
+.wrap{ gap: 0; }                 /* por si quedó algún gap */
+.topbar{ top: 0; }               /* sin offset extra (era top:8px) */
+
+/* El contenedor de mensajes/starter sin marco ni paddings */
+.messages{ padding: 0; margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+
+/* Starter en flujo normal, sin separaciones */
+.starter{ position: static; padding: 0; margin: 0; }
+.starter-intro{ padding: 0; margin: 0; }
+
+/* El HERO es el que te está generando el espacio y las esquinas */
+.hero{
+  margin: 0;             /* elimina el espacio superior */
+  border-radius: 0;      /* elimina esquinas redondeadas */
+  box-shadow: none;      /* por si heredaba sombra */
+}
+
+/* Títulos dentro del hero sin márgenes inesperados */
+.hero h2{ margin-top: 0; }
+
+/* Hero agrandado */
+.hero{
+  min-height: 36vh;
+  /*padding-block: clamp(32px, 10vh, 120px);*/
+  padding-inline: clamp(16px, 4vw, 48px);
+  border-radius: 0;                   /* a sangre */
+  display: grid;
+  place-items: center;                /* centra vertical y horizontal */
+}
+
+
+.starter-grid{
+  margin-top: clamp(16px, 4vh, 36px);
+}
+
+.hist-head{
+  list-style:none; font-weight:700; margin: 12px 0 6px 0;
+  color: var(--text);
+}
+.hist-empty{
+  list-style:none; color: var(--muted); margin: 4px 0 12px 0;
+}
+
+.pill.link::before{
+  content: "🔗";
+  margin-right: 6px;
+}
+
+/* Enlaces-pill para fuentes */
+a.pill { text-decoration: none; }
+.pill.link { cursor: pointer; }
+.pill.link:hover { filter: brightness(1.05); border-color: var(--accent); }
+

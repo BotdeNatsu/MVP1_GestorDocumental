@@ -1,0 +1,6 @@
+name: chatbot-rag
+services:
+  web:
+    project: ./app
+    language: py
+    host: appservice

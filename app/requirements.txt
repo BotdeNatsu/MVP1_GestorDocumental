@@ -1,0 +1,8 @@
+flask
+azure-search-documents
+openai
+azure-core
+azure-identity
+python-dotenv
+azure-ai-agents
+azure-cosmos==4.9.0

@@ -1,0 +1,95 @@
+<!doctype html>
+<html data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Gesstor de Conocimiento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+      .material-symbols-outlined{
+        font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+      }
+    </style>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="stylesheets/style.css" />
+    <!-- Markdown + Sanitizer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topbar glass">
+        <div class="brand">
+          <div class="logo">
+            <img src="images/logo_blanco_fdn.png" alt="FDN" onerror="this.remove()">
+            <span style="display:none">🤖</span>
+          </div>
+          <div class="titles">
+            <h1>FDN - Gestor de Conocimiento</h1>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btn-history" class="icon-btn" title="Abre tu historial de chats general o enfocado en la pregunta que estas haciendo." aria-label="Historial">
+            <span class="material-symbols-outlined">history</span>
+          </button>
+          <button id="clear" class="icon-btn" title="Crea una conversación nueva." aria-label="Nuevo chat">
+            <span class="material-symbols-outlined">cleaning_services</span>
+          </button>
+          <button id="theme" class="icon-btn" type="button" aria-label="Alterna claro/oscuro." title="Cambiar tema">
+            <span class="material-symbols-outlined">dark_mode</span>
+          </button>
+          <!-- avatar opcional -->
+          <div class="avatar-mini" title="Perfil"></div>
+        </div>
+      </header>
+
+      <section id="messages" class="messages">
+        <!-- Starter templates (overlay) -->
+        <div id="starter" class="starter" aria-hidden="false">
+          <div class="starter-intro" id="starter-intro">
+            <!-- el contenido se inyecta desde main.js -->
+          </div>
+          <div class="starter-grid"></div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <textarea id="msg" rows="1" placeholder="🔎 Escribe tu pregunta y presiona Enter…"></textarea>
+        <button id="send" class="icon-btn" type="button" aria-label="Enviar" title="Envía tu pregunta.">
+            <span class="material-symbols-outlined">search</span>
+          </button>
+      </footer>
+    </main>
+
+    <!-- Panel lateral derecho (desplegable) -->
+    <aside id="drawer" class="drawer">
+      <div class="drawer-header">
+        <h2>Historial</h2>
+        <button id="drawer-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-controls">
+          <input id="hist-search" placeholder="🔎 Buscar en historial…" />
+          <button id="hist-clear">Borrar todo</button>
+        </div>
+        <ul id="hist-list" class="hist-list"></ul>
+      </div>
+      <div class="drawer-footer">
+        <small>Historial de conversaciones</small>
+      </div>
+    </aside>
+
+    <template id="bubble">
+      <div class="msg">
+        <div class="avatar"></div>
+        <div class="bubble">
+          <div class="content"></div>
+          <div class="sources"></div>
+        </div>
+      </div>
+    </template>
+
+    <script src="javascript/main.js"></script>
+  </body>
+</html>
